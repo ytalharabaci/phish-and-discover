@@ -322,7 +322,20 @@ $(document).ready(function () {
             $this.addClass('active');
         }
     })
-    $.fn.dataTable.moment('MMMM Do YYYY, h:mm:ss a');
+    // Register moment-aware date sorting for DataTables. This lives in an
+    // optional vendor plug-in ($.fn.dataTable.moment); if it is ever missing,
+    // guard against it so a single absent plug-in cannot throw here and abort
+    // jQuery's ready queue, which would leave every legacy page's own
+    // document-ready handler (and its data load) from running.
+    try {
+        if ($.fn.dataTable && typeof $.fn.dataTable.moment === 'function') {
+            $.fn.dataTable.moment('MMMM Do YYYY, h:mm:ss a');
+        } else {
+            console.warn('DataTables moment sort plug-in not loaded; date columns will fall back to string sorting.');
+        }
+    } catch (e) {
+        console.warn('DataTables moment sort init failed:', e);
+    }
     // Setup tooltips
     $('[data-toggle="tooltip"]').tooltip()
 });

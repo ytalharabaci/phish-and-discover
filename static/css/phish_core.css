@@ -1,431 +1,421 @@
 /* ═══════════════════════════════════════════════════════════════
-   Phish & Discover Core Premium Design System v2.1
+   Phish & Discover — Design System
+   "Calm instrument, precise data." A security-ops console: quiet
+   surfaces, real hierarchy, green used as a function (not decoration),
+   monospace reserved for actual data.
    ═══════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
-/* ── Light Mode Variables ──────────────────────────────────────── */
+/* ── Light theme ───────────────────────────────────────────────── */
 :root {
-    --v-bg: #f0f2f5;
+    color-scheme: light;
+
+    --v-bg: #f5f6f8;
     --v-sidebar: #ffffff;
-    --v-card: rgba(255, 255, 255, 0.95);
+    --v-card: #ffffff;
     --v-panel: #ffffff;
-    --v-border: rgba(148, 163, 184, 0.25);
-    --v-accent: #10b981;
-    --v-accent-rgb: 16, 185, 129;
-    --v-accent-glow: rgba(16, 185, 129, 0.08);
-    --v-text: #0f172a;
-    --v-text-dim: #64748b;
-    --v-header-bg: rgba(255, 255, 255, 0.85);
-    --v-input-bg: #f8fafc;
-    --font-phish: 'Outfit', 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-    
-    /* Sidebar specific variables */
-    --v-sidebar-grad-start: rgba(255, 255, 255, 0.95);
-    --v-sidebar-grad-end: rgba(240, 242, 245, 0.98);
-    --v-sidebar-border: rgba(148, 163, 184, 0.2);
-    --v-logo-svg: #ffffff;
-    --v-brand-grad-start: #0f172a;
+    --v-raised: #f1f3f6;          /* table/panel headers, inputs-on-white */
+    --v-border: rgba(15, 23, 42, 0.09);
+    --v-border-strong: rgba(15, 23, 42, 0.16);
+
+    --v-accent: #0f9d72;          /* darker green: AA contrast on white */
+    --v-accent-rgb: 15, 157, 114;
+    --v-accent-hover: #0c855f;
+    --v-accent-glow: rgba(15, 157, 114, 0.08);
+    --v-on-accent: #ffffff;
+
+    --v-text: #111827;
+    --v-text-dim: #5b6675;
+    --v-text-faint: #8a93a1;
+
+    --v-header-bg: rgba(255, 255, 255, 0.82);
+    --v-input-bg: #f7f8fa;
+
+    --font-phish: 'Outfit', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-premium: 0 4px 16px -4px rgba(15, 23, 42, 0.12);
+
+    --radius-panel: 12px;
+    --radius-control: 8px;
+    --radius-chip: 6px;
 }
 
-/* ── Dark Mode Variables ───────────────────────────────────────── */
+/* ── Dark theme ────────────────────────────────────────────────── */
 .dark {
-    --v-bg: #0a0e12;
-    --v-sidebar: #0f1419;
-    --v-card: rgba(21, 28, 34, 0.7);
-    --v-panel: #151c22;
-    --v-border: rgba(255, 255, 255, 0.07);
-    --v-accent: #00ff88;
-    --v-accent-rgb: 0, 255, 136;
-    --v-accent-glow: rgba(0, 255, 136, 0.12);
-    --v-text: #e2e8f0;
-    --v-text-dim: #94a3b8;
-    --v-header-bg: rgba(10, 14, 18, 0.85);
-    --v-input-bg: #0d1117;
-    --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
-    
-    /* Sidebar specific variables */
-    --v-sidebar-grad-start: rgba(15, 20, 25, 0.96);
-    --v-sidebar-grad-end: rgba(10, 14, 18, 0.99);
-    --v-sidebar-border: rgba(255, 255, 255, 0.05);
-    --v-logo-svg: #000000;
-    --v-brand-grad-start: #ffffff;
+    color-scheme: dark;
+
+    --v-bg: #0b0f14;
+    --v-sidebar: #0e141b;
+    --v-card: #121922;
+    --v-panel: #121922;
+    --v-raised: #161e28;
+    --v-border: rgba(255, 255, 255, 0.08);
+    --v-border-strong: rgba(255, 255, 255, 0.16);
+
+    --v-accent: #2dd4a7;          /* refined emerald-teal, not neon */
+    --v-accent-rgb: 45, 212, 167;
+    --v-accent-hover: #4fe0ba;
+    --v-accent-glow: rgba(45, 212, 167, 0.10);
+    --v-on-accent: #07120d;
+
+    --v-text: #dde4ec;
+    --v-text-dim: #8a97a6;
+    --v-text-faint: #5f6b78;
+
+    --v-header-bg: rgba(14, 20, 27, 0.82);
+    --v-input-bg: #0e141b;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-premium: 0 8px 28px -8px rgba(0, 0, 0, 0.6);
 }
 
-/* ── Base Typography ───────────────────────────────────────────── */
+/* Back-compat aliases (older inline styles referenced these names) */
+:root, .dark {
+    --v-sidebar-grad-start: var(--v-sidebar);
+    --v-sidebar-grad-end: var(--v-sidebar);
+    --v-sidebar-border: var(--v-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════ */
 html {
-    /* Fluid base size: smaller on phones, full size from tablet up */
-    font-size: clamp(15px, 0.9vw + 11px, 17px);
+    /* Fixed root size (no vw): rem never changes between pages, so the
+       18rem sidebar and every rem-based size stay identical regardless of
+       a page's scrollbars or horizontal overflow. */
+    font-size: 15px;
     scrollbar-gutter: stable;
     overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 body {
     font-family: var(--font-phish);
     background-color: var(--v-bg);
     color: var(--v-text);
-    font-size: 1.125rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 main {
+    /* width:100% stops Firefox from shrinking this column-flex item to its
+       content width (which made narrow pages render centered and narrow while
+       wide pages filled — a per-page size jump). It still centers, capped at
+       max-width, on ultrawide screens. */
+    width: 100%;
     max-width: 1600px;
     margin-inline: auto;
+    box-sizing: border-box;
 }
 
-code, .font-mono { font-family: var(--font-mono); }
+/* Legacy page bodies wrap themselves in their own p-8, doubling main's
+   padding; zero that outer pad so every page has an identical inset. */
+main > .p-8 { padding: 0; }
 
-table, h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-phish) !important;
+code, .font-mono, .mono { font-family: var(--font-mono); }
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-phish);
+    color: var(--v-text);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    font-weight: 600;
 }
 
-.table, table { font-size: 1.125rem !important; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.075rem; }
 
-.table th, table th {
-    font-size: 0.8rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.12em !important;
-    color: var(--v-text-dim) !important;
-    border-bottom: 2px solid var(--v-border) !important;
+a { color: inherit; }
+
+/* Normalize the page-title pattern used across legacy bodies
+   (Tailwind `text-3xl font-black uppercase italic`) into one calm,
+   sentence-case voice. Hierarchy comes from size, not shouting. */
+main h1, main h2 {
+    text-transform: none !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
 }
-
-h1 { font-size: 2.25rem !important; }
-h2 { font-size: 1.875rem !important; }
-h3 { font-size: 1.5rem !important; }
-
 
 /* ═══════════════════════════════════════════════════════════════
-   NAVIGATION
+   SIDEBAR / NAVIGATION
    ═══════════════════════════════════════════════════════════════ */
-
-/* ── Sidebar Glassmorphism & Logo/Brand ────────────────────────── */
 .sidebar-glass {
-    background: linear-gradient(180deg, var(--v-sidebar-grad-start) 0%, var(--v-sidebar-grad-end) 100%) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid var(--v-sidebar-border) !important;
+    background: var(--v-sidebar) !important;
+    border-right: 1px solid var(--v-border) !important;
 }
 
+/* Brand — clean, not gradient/italic/uppercase */
 .nav-brand-text {
-    font-size: 1.25rem;
-    font-weight: 900;
+    font-size: 1.1rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
-    font-style: italic;
-    text-transform: uppercase;
-    line-height: 1;
-    background: linear-gradient(to right, var(--v-brand-grad-start), var(--v-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    color: var(--v-text);
+    -webkit-text-fill-color: currentColor;
     display: inline-block;
 }
 
-/* ── Section Divider Labels ────────────────────────────────────── */
+/* Small section dividers — one restrained micro-label tier */
 .nav-section-label {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 1.5rem 1.25rem 0.5rem;
-    font-size: 0.65rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--v-text-dim);
-    opacity: 0.45;
+    padding: 1.25rem 1.5rem 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--v-text-faint);
     user-select: none;
 }
 
-.nav-section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--v-border) 0%, transparent 100%);
-}
-
-/* ── Nav Item Base ─────────────────────────────────────────────── */
-.nav-item {
+.nav-item,
+.nav-group-toggle {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.7rem 1.25rem;
-    margin: 0.15rem 0.75rem;
-    border-radius: 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    gap: 0.75rem;
+    width: calc(100% - 1rem);
+    padding: 0.5rem 0.85rem;
+    margin: 0.1rem 0.5rem;
+    border-radius: var(--radius-control);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--v-text-dim);
+    background: transparent;
+    border: none;
     text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
+    text-align: left;
     cursor: pointer;
-    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-item:hover {
+.nav-group-toggle { justify-content: space-between; }
+
+.nav-item:hover,
+.nav-group-toggle:hover {
     color: var(--v-text);
-    background: rgba(var(--v-accent-rgb), 0.05);
-    border-color: rgba(var(--v-accent-rgb), 0.05);
+    background: rgba(var(--v-accent-rgb), 0.06);
     text-decoration: none;
 }
 
-.nav-item:hover .nav-icon {
-    color: var(--v-accent);
-}
+.nav-item:hover .nav-icon,
+.nav-group-toggle:hover .nav-icon { color: var(--v-accent); }
 
-/* ── Nav Item Active State ─────────────────────────────────────── */
 .nav-item-active {
-    color: var(--v-accent) !important;
-    background: linear-gradient(135deg, rgba(var(--v-accent-rgb), 0.15) 0%, rgba(var(--v-accent-rgb), 0.02) 100%) !important;
-    border-color: rgba(var(--v-accent-rgb), 0.2) !important;
-    font-weight: 900 !important;
+    color: var(--v-text) !important;
+    background: rgba(var(--v-accent-rgb), 0.10) !important;
+    font-weight: 600 !important;
+    position: relative;
 }
 
-.nav-item-active .nav-icon {
-    color: var(--v-accent) !important;
-}
+.nav-item-active .nav-icon { color: var(--v-accent) !important; }
 
 .nav-item-active::before {
     content: '';
     position: absolute;
-    left: -0.75rem;
+    left: -0.5rem;
     top: 50%;
     transform: translateY(-50%);
     width: 3px;
-    height: 60%;
-    border-radius: 0 4px 4px 0;
+    height: 55%;
+    border-radius: 0 3px 3px 0;
     background: var(--v-accent);
-    box-shadow: 0 0 12px rgba(var(--v-accent-rgb), 0.8);
 }
 
-/* ── Nav Sub-Item ──────────────────────────────────────────────── */
+/* Sub-items */
 .nav-subitem {
     display: block;
-    padding: 0.55rem 1.25rem;
-    margin-left: 2.5rem;
-    border-left: 2px solid var(--v-border);
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    padding: 0.4rem 0.85rem 0.4rem 1rem;
+    margin-left: 2.1rem;
+    border-left: 1px solid var(--v-border);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--v-text-dim);
     text-decoration: none;
-    transition: all 0.2s ease;
-    border-radius: 0 0.5rem 0.5rem 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-subitem:hover {
-    color: var(--v-accent);
-    background: linear-gradient(90deg, rgba(var(--v-accent-rgb), 0.04) 0%, transparent 100%);
+    color: var(--v-text);
+    border-left-color: var(--v-border-strong);
     text-decoration: none;
-    border-left-color: rgba(var(--v-accent-rgb), 0.4);
 }
 
 .nav-subitem-active {
     color: var(--v-accent) !important;
     border-left-color: var(--v-accent) !important;
-    font-weight: 800 !important;
-    background: linear-gradient(90deg, rgba(var(--v-accent-rgb), 0.1) 0%, rgba(var(--v-accent-rgb), 0.01) 100%) !important;
-    box-shadow: inset 4px 0 8px -4px rgba(var(--v-accent-rgb), 0.2);
+    font-weight: 500 !important;
+    background: rgba(var(--v-accent-rgb), 0.06);
 }
 
-/* ── Nav Group Toggle ──────────────────────────────────────────── */
-.nav-group-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: calc(100% - 1.5rem);
-    padding: 0.7rem 1.25rem;
-    margin: 0.15rem 0.75rem;
-    border-radius: 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--v-text-dim);
-    background: transparent;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    outline: none;
-    text-align: left;
-}
+.nav-chevron { transition: transform 0.2s ease; color: var(--v-text-faint); }
 
-.nav-group-toggle:hover {
-    color: var(--v-text);
-    background: rgba(var(--v-accent-rgb), 0.04);
-    border-color: rgba(var(--v-accent-rgb), 0.1);
-}
-
-.nav-group-toggle .nav-icon {
-    transition: color 0.15s ease;
-}
-
-.nav-group-toggle:hover .nav-icon {
-    color: var(--v-accent);
-}
-
-.nav-chevron {
-    transition: transform 0.2s ease;
-}
-
-/* ── Dashboard Link (Top-level CTA) ───────────────────────────── */
+/* Dashboard link — the one primary nav affordance */
 .nav-dashboard {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.85rem 1.25rem;
-    margin: 0 0.75rem 0.75rem;
-    border-radius: 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
+    padding: 0.6rem 0.85rem;
+    margin: 0 0.5rem 0.5rem;
+    border-radius: var(--radius-control);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    font-style: normal;
     color: var(--v-accent);
-    background: linear-gradient(135deg, rgba(var(--v-accent-rgb), 0.12) 0%, rgba(var(--v-accent-rgb), 0.03) 100%);
-    border: 1px solid rgba(var(--v-accent-rgb), 0.25);
+    background: rgba(var(--v-accent-rgb), 0.10);
+    border: 1px solid rgba(var(--v-accent-rgb), 0.22);
     text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    font-style: italic;
-    box-shadow: 0 4px 12px rgba(var(--v-accent-rgb), 0.05);
+    transition: background-color 0.15s ease;
 }
 
 .nav-dashboard:hover {
-    background: linear-gradient(135deg, rgba(var(--v-accent-rgb), 0.2) 0%, rgba(var(--v-accent-rgb), 0.05) 100%);
-    transform: translateY(-1px);
+    background: rgba(var(--v-accent-rgb), 0.16);
     text-decoration: none;
     color: var(--v-accent);
-    box-shadow: 0 6px 16px rgba(var(--v-accent-rgb), 0.1), 0 0 8px rgba(var(--v-accent-rgb), 0.1);
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
-   GLASSMORPHISM CARDS
+   CARDS & PANELS — flat surfaces, hairline borders
    ═══════════════════════════════════════════════════════════════ */
 .glass-card {
     background: var(--v-card);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
     border: 1px solid var(--v-border);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-card);
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s ease;
 }
 
-.glass-card:hover {
-    border-color: rgba(var(--v-accent-rgb), 0.3);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-premium), 0 0 20px rgba(var(--v-accent-rgb), 0.05);
-}
-
-.glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.02), transparent);
-    transition: 0.5s;
-}
-
-.glass-card:hover::before { left: 100%; }
-
+.glass-card:hover { border-color: var(--v-border-strong); }
 
 /* ═══════════════════════════════════════════════════════════════
-   STATUS BADGES
+   TABLES
+   ═══════════════════════════════════════════════════════════════ */
+.table, table { font-size: 0.9rem !important; }
+
+/* Keep wide tables scrolling inside their own container rather than
+   pushing the whole page wider (which otherwise shifted the layout). */
+.dataTables_wrapper { overflow-x: auto; }
+
+.table th, table th {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+    color: var(--v-text-dim) !important;
+    border-bottom: 1px solid var(--v-border) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATUS BADGES / SEVERITY
    ═══════════════════════════════════════════════════════════════ */
 .badge {
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    padding: 2px 9px;
+    border-radius: var(--radius-chip);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     border: 1px solid transparent;
 }
 
-.badge-critical { background: rgba(212, 152, 255, 0.1); color: #d498ff; border-color: rgba(212, 152, 255, 0.2); }
-.badge-high { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border-color: rgba(255, 77, 77, 0.2); }
-.badge-medium { background: rgba(255, 204, 0, 0.1); color: #ffcc00; border-color: rgba(255, 204, 0, 0.2); }
-.badge-low { background: rgba(0, 217, 255, 0.1); color: #00d9ff; border-color: rgba(0, 217, 255, 0.2); }
-.badge-info { background: rgba(0, 255, 136, 0.1); color: #00ff88; border-color: rgba(0, 255, 136, 0.2); }
+.badge-critical { background: rgba(190, 140, 242, 0.12); color: #b98cf2; border-color: rgba(190, 140, 242, 0.28); }
+.badge-high     { background: rgba(240, 97, 109, 0.12); color: #f0616d; border-color: rgba(240, 97, 109, 0.28); }
+.badge-medium   { background: rgba(224, 179, 65, 0.12); color: #e0b341; border-color: rgba(224, 179, 65, 0.28); }
+.badge-low      { background: rgba(138, 151, 166, 0.12); color: var(--v-text-dim); border-color: var(--v-border-strong); }
+.badge-info     { background: var(--v-accent-glow); color: var(--v-accent); border-color: rgba(var(--v-accent-rgb), 0.28); }
 
-/* ── Typography Enhancements ───────────────────────────────────── */
 .panel-title {
-    font-size: 0.875rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.075em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--v-text-dim);
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
-   ANIMATIONS
+   MOTION — purposeful only, reduced-motion respected
    ═══════════════════════════════════════════════════════════════ */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes slideInLeft {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
 @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 8px rgba(var(--v-accent-rgb), 0.3); }
-    50% { box-shadow: 0 0 20px rgba(var(--v-accent-rgb), 0.6); }
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
 }
 
-.animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
-.animate-slideIn { animation: slideInLeft 0.3s ease-out forwards; }
-.animate-pulseGlow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-fadeIn   { animation: fadeIn 0.25s ease-out both; }
+.animate-slideIn  { animation: fadeIn 0.25s ease-out both; }
+.animate-pulseGlow { animation: pulseGlow 2.4s ease-in-out infinite; }
 
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 
 /* ═══════════════════════════════════════════════════════════════
-   SCROLLBAR
+   SCROLLBARS
    ═══════════════════════════════════════════════════════════════ */
-::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--v-border); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--v-text-dim); }
+::-webkit-scrollbar-thumb { background: var(--v-border-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--v-text-faint); }
 
-.custom-scrollbar::-webkit-scrollbar { width: 4px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(var(--v-accent-rgb), 0.15); border-radius: 8px; }
-
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--v-border-strong); border-radius: 8px; }
 
 /* ═══════════════════════════════════════════════════════════════
-   UTILITIES
+   FORMS & FOCUS
    ═══════════════════════════════════════════════════════════════ */
 .phish-grid { display: grid; gap: 1.5rem; }
 
-button {
-    transition: all 0.2s ease;
-}
-button:active { transform: scale(0.96); }
-
-/* ── Form Inputs ───────────────────────────────────────────────── */
 input, select, textarea {
     background: var(--v-input-bg) !important;
     border: 1px solid var(--v-border) !important;
     color: var(--v-text) !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    border-radius: var(--radius-control) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input:focus, select:focus, textarea:focus {
     border-color: var(--v-accent) !important;
-    box-shadow: 0 0 0 2px rgba(var(--v-accent-rgb), 0.15) !important;
+    box-shadow: 0 0 0 3px rgba(var(--v-accent-rgb), 0.18) !important;
     outline: none !important;
 }
 
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+a:focus-visible,
+button:focus-visible,
+[role="tab"]:focus-visible,
+.nav-item:focus-visible,
+.nav-subitem:focus-visible,
+.nav-group-toggle:focus-visible,
+.nav-dashboard:focus-visible {
+    outline: 2px solid var(--v-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+}
+
+button:active { transform: scale(0.98); }
 
 /* ═══════════════════════════════════════════════════════════════
    MOBILE SIDEBAR
@@ -434,47 +424,52 @@ input:focus, select:focus, textarea:focus {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.5);
     z-index: 29;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
 }
-
-.sidebar-overlay.active {
-    display: block;
-    opacity: 1;
-}
+.sidebar-overlay.active { display: block; opacity: 1; }
 
 @media (max-width: 1023px) {
     #sidebar {
         transform: translateX(-100%);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    #sidebar.sidebar-open {
-        transform: translateX(0) !important;
-    }
+    #sidebar.sidebar-open { transform: translateX(0) !important; }
 }
-
 
 /* ═══════════════════════════════════════════════════════════════
    LEGACY PAGE OVERRIDES
    ═══════════════════════════════════════════════════════════════ */
 .page-header {
-    font-size: 1.75rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    font-style: italic;
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: -0.015em !important;
+    font-style: normal !important;
     color: var(--v-text);
-    border-bottom: 2px solid var(--v-border) !important;
+    border-bottom: 1px solid var(--v-border) !important;
     padding-bottom: 0.75rem !important;
     margin-bottom: 1.5rem !important;
 }
 
 .alert-info {
-    background: rgba(var(--v-accent-rgb), 0.08) !important;
-    border: 1px solid rgba(var(--v-accent-rgb), 0.2) !important;
+    background: var(--v-accent-glow) !important;
+    border: 1px solid rgba(var(--v-accent-rgb), 0.22) !important;
     color: var(--v-text) !important;
-    border-radius: 0.75rem !important;
+    border-radius: var(--radius-panel) !important;
 }
+
+/* ── Calm the repeated "screaming" intro pattern in legacy bodies ───
+   Page subtitles and pill buttons across the bodies use
+   `uppercase font-black tracking-widest`. These selectors out-specify
+   the Tailwind utilities (without !important) only inside <main>, so
+   the sidebar and top bar are unaffected. */
+main .uppercase { text-transform: none; letter-spacing: 0; }
+main p.uppercase { font-weight: 500; }
+main .tracking-widest,
+main .tracking-wider,
+main .tracking-wide { letter-spacing: 0; }
+main .font-black { font-weight: 700; }
+main .italic { font-style: normal; }
