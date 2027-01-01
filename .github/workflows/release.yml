@@ -1,4 +1,4 @@
-name: Build Gophish Release
+name: Build Phish & Discover Release
 on:
     release:
         types: [created]
