@@ -1,5 +1,7 @@
 # Dependabot configuration for automated dependency update PRs.
 # Security alerts are always on; this adds scheduled version-update PRs.
+# Updates are grouped so each ecosystem opens a single weekly PR instead of
+# one per dependency (keeps the PR list manageable).
 # Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates
 version: 2
 updates:
@@ -9,6 +11,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      go-dependencies:
+        patterns:
+          - "*"
 
   # JavaScript build toolchain (yarn.lock is handled under the npm ecosystem)
   - package-ecosystem: "npm"
@@ -16,6 +22,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
 
   # GitHub Actions used by the workflows
   - package-ecosystem: "github-actions"
@@ -23,3 +33,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
