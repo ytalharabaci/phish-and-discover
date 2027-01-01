@@ -46,6 +46,9 @@ RUN set -eux; \
 # STAGE 3: Phish & Discover Backend Builder
 # ========================================================================================
 FROM golang:1.25-bookworm AS app-builder
+# go.mod requires go >= 1.26; GOTOOLCHAIN=auto lets the 1.25 base image fetch
+# the required toolchain on demand (same pattern as the pd-tools stage).
+ENV GOTOOLCHAIN=auto
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download && go mod verify
