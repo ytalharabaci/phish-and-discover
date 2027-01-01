@@ -24,7 +24,7 @@
     "gulp-rename": "^1.4.0",
     "gulp-uglify-es": "^3.0.0",
     "webpack": "^4.32.2",
-    "webpack-cli": "^3.3.2"
+    "webpack-cli": "^4.10.0"
   },
   "dependencies": {
     "zxcvbn": "^4.4.2"
