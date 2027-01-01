@@ -15,7 +15,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Phish & Discover Security Hub - Advanced Penetration Testing & Phishing Simulation Platform">
     <meta name="author" content="Phish & Discover Security">
-    <link rel="shortcut icon" href="/images/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="alternate icon" href="/images/favicon.ico">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
 
     <title>Phish & Discover | {{ .Title }}</title>
 
@@ -29,17 +32,22 @@
 
     <!-- UI Core -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/css/phish_core.css">
-    
+
     <!-- Alpine.js for interactive UI -->
     <script defer src="https://unpkg.com/@alpinejs/collapse@3.14.1/dist/cdn.min.js"></script>
     <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
-    
-    <!-- Legacy Support (Bootstrap fallback) -->
+    <!-- Legacy Bootstrap/flat-ui base. Loaded FIRST so the design system below
+         (phish_core.css) always wins — flat-ui sets html{font-size:10px}, which
+         otherwise rescaled every legacy page (and shrank the sidebar). -->
     <link href="/css/dist/phish.css" rel="stylesheet" type="text/css">
+
+    <!-- Phish & Discover design system — authoritative, loaded last -->
+    <link rel="stylesheet" href="/css/phish_core.css">
 
     <script>
         tailwind.config = {
@@ -83,35 +91,50 @@
         .sidebar { background: var(--v-sidebar) !important; border: none !important; }
         .main { margin-left: 0 !important; width: 100% !important; padding: 0 !important; background: transparent !important; }
         
-        /* Phish & Discover Styled Components for Legacy Pages */
-        .btn-primary { 
-            background-color: var(--v-accent) !important; 
-            border: none !important; 
-            color: var(--v-bg) !important; 
-            font-weight: 700 !important; 
-            padding: 0.6rem 1.5rem !important; 
-            border-radius: 0.5rem !important;
-            text-transform: uppercase;
-            letter-spacing: 0.025em;
-            box-shadow: 0 4px 6px -1px var(--v-accent-glow);
+        /* Phish & Discover styled components for legacy (Bootstrap) pages */
+        .btn-primary {
+            background-color: var(--v-accent) !important;
+            border: 1px solid transparent !important;
+            color: var(--v-on-accent) !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.1rem !important;
+            border-radius: var(--radius-control) !important;
+            text-transform: none;
+            letter-spacing: 0;
+            box-shadow: none;
+            transition: background-color 0.15s ease;
         }
-        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-        .label { border-radius: 6px !important; padding: 0.25rem 0.6rem !important; font-weight: 600 !important; }
-        .label-success { background-color: var(--v-accent-glow) !important; color: var(--v-accent) !important; border: 1px solid var(--v-border) !important; }
-        
-        .table { background: var(--v-card) !important; border-collapse: separate !important; border-spacing: 0 !important; border: 1px solid var(--v-border) !important; border-radius: 0.75rem !important; overflow: hidden !important; box-shadow: var(--shadow-premium); }
-        .table thead th { border-bottom: 2px solid var(--v-border) !important; color: var(--v-text-dim) !important; text-transform: uppercase; font-size: 0.75rem !important; letter-spacing: 0.05em !important; padding: 1.25rem 1rem !important; font-weight: 700 !important; background: var(--v-sidebar) !important; }
-        .table td { border-top: 1px solid var(--v-border) !important; color: var(--v-text) !important; padding: 1rem !important; background: transparent !important; }
-        .table tr:hover td { background: var(--v-accent-glow) !important; }
-        
-        .modal-content { background: var(--v-panel) !important; border: 1px solid var(--v-border) !important; color: var(--v-text) !important; border-radius: 1rem !important; box-shadow: var(--shadow-premium) !important; }
-        .modal-header { border-bottom: 1px solid var(--v-border) !important; padding: 1.5rem !important; }
-        .modal-footer { border-top: 1px solid var(--v-border) !important; padding: 1.5rem !important; }
-        .form-control { background: var(--v-input-bg) !important; border: 1px solid var(--v-border) !important; color: var(--v-text) !important; border-radius: 0.5rem !important; padding: 0.75rem 1rem !important; }
-        .form-control:focus { border-color: var(--v-accent) !important; box-shadow: 0 0 0 2px var(--v-accent-glow) !important; }
-        
-        .panel { background: var(--v-panel) !important; border: 1px solid var(--v-border) !important; border-radius: 1rem !important; overflow: hidden; box-shadow: var(--shadow-premium); }
-        .panel-heading { background: var(--v-sidebar) !important; border-bottom: 1px solid var(--v-border) !important; color: var(--v-text) !important; font-weight: 700 !important; padding: 1.25rem 1.5rem !important; }
+        .btn-primary:hover, .btn-primary:focus { background-color: var(--v-accent-hover) !important; color: var(--v-on-accent) !important; }
+        .btn-default {
+            background: var(--v-raised) !important;
+            border: 1px solid var(--v-border) !important;
+            color: var(--v-text) !important;
+            font-weight: 500 !important;
+            border-radius: var(--radius-control) !important;
+            text-transform: none;
+        }
+        .btn-default:hover { border-color: var(--v-border-strong) !important; }
+        .label { border-radius: var(--radius-chip) !important; padding: 0.2rem 0.55rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; }
+        .label-success { background-color: var(--v-accent-glow) !important; color: var(--v-accent) !important; border: 1px solid rgba(var(--v-accent-rgb), 0.28) !important; }
+
+        .table { background: var(--v-card) !important; border-collapse: separate !important; border-spacing: 0 !important; border: 1px solid var(--v-border) !important; border-radius: var(--radius-panel) !important; overflow: hidden !important; box-shadow: var(--shadow-card); }
+        .table thead th { border-bottom: 1px solid var(--v-border) !important; color: var(--v-text-dim) !important; text-transform: none; font-size: 0.78rem !important; letter-spacing: 0 !important; padding: 0.85rem 1rem !important; font-weight: 600 !important; background: var(--v-raised) !important; }
+        .table td { border-top: 1px solid var(--v-border) !important; color: var(--v-text) !important; padding: 0.8rem 1rem !important; background: transparent !important; vertical-align: middle !important; }
+        .table tr:hover td { background: rgba(var(--v-accent-rgb), 0.05) !important; }
+
+        .modal-content { background: var(--v-panel) !important; border: 1px solid var(--v-border) !important; color: var(--v-text) !important; border-radius: var(--radius-panel) !important; box-shadow: var(--shadow-premium) !important; }
+        .modal-header { border-bottom: 1px solid var(--v-border) !important; padding: 1.25rem 1.5rem !important; }
+        .modal-header .modal-title { font-weight: 600 !important; text-transform: none !important; }
+        .modal-footer { border-top: 1px solid var(--v-border) !important; padding: 1.25rem 1.5rem !important; }
+        .form-control { background: var(--v-input-bg) !important; border: 1px solid var(--v-border) !important; color: var(--v-text) !important; border-radius: var(--radius-control) !important; padding: 0.6rem 0.85rem !important; }
+        .form-control:focus { border-color: var(--v-accent) !important; box-shadow: 0 0 0 3px rgba(var(--v-accent-rgb), 0.18) !important; }
+        .control-label, label { font-weight: 500 !important; color: var(--v-text) !important; }
+
+        .panel { background: var(--v-panel) !important; border: 1px solid var(--v-border) !important; border-radius: var(--radius-panel) !important; overflow: hidden; box-shadow: var(--shadow-card); }
+        .panel-heading { background: var(--v-raised) !important; border-bottom: 1px solid var(--v-border) !important; color: var(--v-text) !important; font-weight: 600 !important; padding: 1rem 1.5rem !important; text-transform: none !important; }
+        .nav-tabs { border-bottom: 1px solid var(--v-border) !important; }
+        .nav-tabs > li > a { color: var(--v-text-dim) !important; border: none !important; text-transform: none !important; font-weight: 500 !important; }
+        .nav-tabs > li.active > a, .nav-tabs > li > a:hover { color: var(--v-text) !important; background: transparent !important; border: none !important; border-bottom: 2px solid var(--v-accent) !important; }
     </style>
 
     <script>
@@ -141,8 +164,8 @@
                     <button onclick="toggleSidebar()" class="lg:hidden p-2 -ml-2 rounded-lg text-phish-text-dim hover:text-phish-text hover:bg-phish-card transition-colors" aria-label="Toggle menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
-                    <h1 class="text-lg font-black tracking-tight text-phish-text uppercase italic">
-                        <span class="text-phish-accent">P</span>hish & Discover <span class="text-phish-text-dim/40">|</span> <span id="tab-title" class="text-phish-text/80">{{ .Title }}</span>
+                    <h1 class="text-base font-semibold tracking-tight text-phish-text">
+                        <span class="text-phish-accent">Phish &amp; Discover</span><span class="text-phish-text-dim font-normal"> · </span><span id="tab-title" class="text-phish-text-dim font-normal">{{ .Title }}</span>
                     </h1>
                 </div>
                 <div class="flex items-center gap-6">
@@ -158,8 +181,8 @@
                             }
                         }"
                         @click="toggle()"
-                        class="p-2 rounded-lg bg-phish-card border border-phish-border text-phish-text-dim hover:text-phish-accent hover:border-phish-accent/30 transition-all active:scale-90"
-                        title="Toggle Theme">
+                        class="p-2 rounded-lg bg-phish-card border border-phish-border text-phish-text-dim hover:text-phish-accent hover:border-phish-accent/30 transition-colors active:scale-90"
+                        title="Toggle theme" aria-label="Toggle light or dark theme">
                         <template x-if="theme === 'dark'">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
                         </template>
@@ -169,16 +192,16 @@
                     </button>
 
                     <div class="flex items-center gap-2 pr-4 border-r border-phish-border">
-                        <span id="tactical-net-dot" class="w-2 h-2 rounded-full bg-phish-accent shadow-[0_0_8px_var(--v-accent)]"></span>
-                        <span id="tactical-net-text" class="text-xs font-bold text-phish-text-dim uppercase tracking-wider hidden sm:inline">Network Active</span>
+                        <span id="tactical-net-dot" class="w-2 h-2 rounded-full bg-phish-accent"></span>
+                        <span id="tactical-net-text" class="text-xs font-medium text-phish-text-dim hidden sm:inline">Network active</span>
                     </div>
                     {{if .User}}
-                        <div class="flex flex-col items-end">
-                            <span class="text-sm font-bold text-phish-text">{{.User.Username}}</span>
-                            <span class="text-[10px] text-phish-accent font-bold uppercase tracking-wider">{{if .ModifySystem}}Admin{{else}}Operator{{end}}</span>
+                        <div class="flex flex-col items-end leading-tight">
+                            <span class="text-sm font-medium text-phish-text">{{.User.Username}}</span>
+                            <span class="text-[11px] text-phish-text-dim">{{if .ModifySystem}}Admin{{else}}Operator{{end}}</span>
                         </div>
-                        <a href="/logout" class="w-8 h-8 rounded-lg bg-phish-card border border-phish-border flex items-center justify-center hover:bg-white/5 transition-colors text-gray-400 hover:text-white" title="Logout">
-                            <i class="fa fa-sign-out"></i>
+                        <a href="/logout" class="w-8 h-8 rounded-lg bg-phish-card border border-phish-border flex items-center justify-center hover:border-phish-accent/40 hover:text-phish-accent transition-colors text-phish-text-dim" title="Log out" aria-label="Log out">
+                            <i class="fa fa-sign-out" aria-hidden="true"></i>
                         </a>
                     {{end}}
                 </div>
@@ -203,6 +226,7 @@
             }
         }"
         @toast.window="addToast($event.detail.message, $event.detail.type)"
+        role="status" aria-live="polite" aria-atomic="true"
         class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 w-80">
         <template x-for="toast in toasts" :key="toast.id">
             <div x-show="true" 
@@ -225,9 +249,9 @@
                     <template x-if="toast.type === 'error'">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </template>
-                    <span class="text-xs font-bold" x-text="toast.message"></span>
+                    <span class="text-xs font-medium" x-text="toast.message"></span>
                 </div>
-                <button @click="toasts = toasts.filter(t => t.id !== toast.id)" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <button @click="toasts = toasts.filter(t => t.id !== toast.id)" class="opacity-60 group-hover:opacity-100 transition-opacity" aria-label="Dismiss notification">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>

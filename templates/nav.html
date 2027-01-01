@@ -1,76 +1,5 @@
 {{define "nav"}}
-<style>
-    /* Explicit sidebar styling overrides to ensure high readability in both light & dark themes */
-    #sidebar {
-        background: linear-gradient(180deg, var(--v-sidebar-grad-start) 0%, var(--v-sidebar-grad-end) 100%) !important;
-        transition: background-color 0.3s ease, border-color 0.3s ease !important;
-    }
-
-    /* Light Theme Specific Rules (when .dark class is NOT present on html) */
-    html:not(.dark) #sidebar {
-        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
-        border-right-color: rgba(148, 163, 184, 0.25) !important;
-    }
-    html:not(.dark) .nav-brand-text {
-        background: linear-gradient(to right, #0f172a, #10b981) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-    }
-    html:not(.dark) .nav-section-label {
-        color: #475569 !important;
-        opacity: 0.85 !important;
-    }
-    html:not(.dark) .nav-group-toggle,
-    html:not(.dark) .nav-subitem,
-    html:not(.dark) .nav-item {
-        color: #334155 !important;
-    }
-    html:not(.dark) .nav-group-toggle:hover,
-    html:not(.dark) .nav-subitem:hover,
-    html:not(.dark) .nav-item:hover {
-        color: #10b981 !important;
-        background: rgba(16, 185, 129, 0.08) !important;
-    }
-    html:not(.dark) .nav-chevron {
-        color: #64748b !important;
-    }
-    html:not(.dark) .nav-group-toggle:hover .nav-chevron {
-        color: #10b981 !important;
-    }
-
-    /* Dark Theme Specific Rules (when .dark class IS present on html) */
-    html.dark #sidebar {
-        background: linear-gradient(180deg, #0f1419 0%, #0a0e12 100%) !important;
-        border-right-color: rgba(255, 255, 255, 0.05) !important;
-    }
-    html.dark .nav-brand-text {
-        background: linear-gradient(to right, #ffffff, #00ff88) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-    }
-    html.dark .nav-section-label {
-        color: #94a3b8 !important;
-        opacity: 0.65 !important;
-    }
-    html.dark .nav-group-toggle,
-    html.dark .nav-subitem,
-    html.dark .nav-item {
-        color: #cbd5e1 !important;
-    }
-    html.dark .nav-group-toggle:hover,
-    html.dark .nav-subitem:hover,
-    html.dark .nav-item:hover {
-        color: #00ff88 !important;
-        background: rgba(0, 255, 136, 0.08) !important;
-    }
-    html.dark .nav-chevron {
-        color: #94a3b8 !important;
-    }
-    html.dark .nav-group-toggle:hover .nav-chevron {
-        color: #00ff88 !important;
-    }
-</style>
-<aside id="sidebar" 
+<aside id="sidebar"
     x-data="{ 
         expanded: localStorage.getItem('phish_nav_expanded') 
             ? JSON.parse(localStorage.getItem('phish_nav_expanded')) 
@@ -82,8 +11,8 @@
     <!-- Brand Header -->
     <div class="h-16 flex items-center px-5 border-b border-phish-border shrink-0">
         <div class="flex flex-col w-full">
-            <span class="nav-brand-text">Phish & Discover</span>
-            <span class="text-[10px] font-mono text-phish-accent/70 font-bold tracking-[0.15em] uppercase">Security Ops Hub</span>
+            <span class="nav-brand-text">Phish &amp; Discover</span>
+            <span class="text-[11px] text-phish-text-dim">Security operations console</span>
         </div>
     </div>
 
@@ -206,7 +135,7 @@
     <!-- Footer -->
     <div class="px-5 py-3 border-t border-phish-border shrink-0">
         <div class="flex items-center justify-center">
-            <p class="text-[9px] text-phish-text-dim/30 font-mono uppercase tracking-wider">Tactical Control Unit</p>
+            <p class="text-[11px] text-phish-text-dim/60">Phish &amp; Discover</p>
         </div>
     </div>
 </aside>
