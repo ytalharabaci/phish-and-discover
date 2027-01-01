@@ -91,7 +91,7 @@ COPY docker/docker-entrypoint.sh /opt/phish-and-discover/docker-entrypoint.sh
 
 # Prepare directories
 RUN mkdir -p /opt/phish-and-discover/db /home/phish/.nuclei-templates /home/phish/.config && \
-    mkdir -p /home/phish/.config/subfinder /home/phish/.config/uncover /home/phish/.config/asnmap /home/phish/.config/interactsh-client && \
+    mkdir -p /home/phish/.config/subfinder /home/phish/.config/uncover /home/phish/.config/asnmap /home/phish/.config/interactsh-client /home/phish/.config/nuclei && \
     chown -R phish:phish /opt/phish-and-discover /home/phish && \
     chmod +x /opt/phish-and-discover/docker-entrypoint.sh /opt/phish-and-discover/phish-server
 
