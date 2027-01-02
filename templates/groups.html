@@ -4,9 +4,9 @@
     <div class="flex items-center justify-between mb-8">
         <div>
             <h1 class="text-3xl font-black tracking-tighter text-phish-text uppercase italic">
-                Tactical Units
+                Groups
             </h1>
-            <p class="text-base text-phish-text-dim mt-2 tracking-wide uppercase font-black opacity-60">Organize and manage target personnel groups</p>
+            <p class="text-base text-phish-text-dim mt-2 tracking-wide uppercase font-black opacity-60">Organize recipients into groups for your campaigns</p>
         </div>
         <button type="button" class="bg-phish-accent hover:bg-phish-accent/90 text-slate-900 font-black px-8 py-3.5 rounded-xl text-base transition-all active:scale-95 shadow-xl shadow-phish-accent/20 flex items-center gap-3 uppercase tracking-widest" data-toggle="modal" data-backdrop="static" data-target="#modal" onclick="edit(-1)">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -25,7 +25,7 @@
             
             <div id="emptyMessage" class="row" style="display:none;">
                 <div class="alert alert-info">
-                    No tactical groups identified. Let's create one!
+                    No groups yet. Create your first one!
                 </div>
             </div>
 
@@ -36,7 +36,7 @@
                             <th class="px-8 py-5">Name</th>
                             <th class="px-8 py-5"># of Members</th>
                             <th class="px-8 py-5">Modified Date</th>
-                            <th class="px-8 py-5 text-right no-sort">Operational Actions</th>
+                            <th class="px-8 py-5 text-right no-sort">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-phish-border">
@@ -56,8 +56,8 @@
                         <svg class="w-6 h-6 text-phish-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
                     <div>
-                        <h4 class="text-2xl font-black text-phish-text tracking-tighter italic uppercase" id="groupModalLabel">Tactical Unit Assembly</h4>
-                        <p class="text-sm text-phish-text-dim mt-1 font-black uppercase tracking-widest opacity-60">Defined strategic targeting clusters</p>
+                        <h4 class="text-2xl font-black text-phish-text tracking-tighter italic uppercase" id="groupModalLabel">New Group</h4>
+                        <p class="text-sm text-phish-text-dim mt-1 font-black uppercase tracking-widest opacity-60">A group of recipients for your campaigns</p>
                     </div>
                 </div>
                 <button type="button" class="text-phish-text-dim hover:text-phish-text transition-colors text-3xl p-2" data-dismiss="modal" aria-label="Close">&times;</button>
@@ -67,33 +67,35 @@
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="space-y-3">
-                        <label class="block text-sm font-black text-phish-text-dim uppercase tracking-widest" for="name">Unit Identifier</label>
-                        <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-6 py-4 text-base focus:border-phish-accent outline-none transition-all placeholder:text-phish-text-dim/20" ng-model="group.name" placeholder="Group name" id="name" autofocus />
+                        <label class="block text-sm font-black text-phish-text-dim uppercase tracking-widest" for="name">Group name</label>
+                        <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-6 py-4 text-base focus:border-phish-accent outline-none transition-all placeholder:text-phish-text-dim/20" ng-model="group.name" placeholder="e.g. Finance team" id="name" autofocus />
                     </div>
                     
                     <div class="flex items-end gap-4">
                         <div class="relative group">
                             <span class="bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 font-black px-8 py-4 rounded-xl text-sm transition-all cursor-pointer flex items-center gap-3 uppercase tracking-widest">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                Bulk Intel Import
+                                Import from CSV
                                 <input type="file" id="csvupload" class="absolute inset-0 opacity-0 cursor-pointer" multiple>
                             </span>
                         </div>
                         <span id="csv-template" class="text-phish-text-dim hover:text-phish-accent transition-colors cursor-pointer text-xs font-black uppercase tracking-widest p-4">
-                            <i class="fa fa-file-excel-o mr-2"></i> Download CSV Spec
+                            <i class="fa fa-file-excel-o mr-2"></i> Download CSV template
                         </span>
                     </div>
                 </div>
 
                 <div class="bg-phish-sidebar/30 p-8 rounded-2xl border border-phish-border shadow-inner">
-                    <h5 class="text-sm font-black text-phish-text uppercase tracking-widest mb-6 opacity-80">Manual Entry Interface</h5>
-                    <form id="targetForm" class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                        <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-4 py-3 text-sm focus:border-phish-accent outline-none transition-all" placeholder="First Name" id="firstName">
-                        <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-4 py-3 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Last Name" id="lastName">
-                        <input type="email" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-4 py-3 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Email" id="email" required>
-                        <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-4 py-3 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Position" id="position">
-                        <button type="submit" class="bg-phish-accent hover:bg-phish-accent/90 text-slate-900 font-black px-6 py-3 rounded-xl text-sm transition-all active:scale-95 shadow-lg shadow-phish-accent/20 uppercase tracking-widest">
-                            Add Agent
+                    <h5 class="text-sm font-black text-phish-text uppercase tracking-widest mb-6 opacity-80">Add people manually</h5>
+                    <form id="targetForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-5 py-3.5 text-sm focus:border-phish-accent outline-none transition-all" placeholder="First name" id="firstName">
+                            <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-5 py-3.5 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Last name" id="lastName">
+                            <input type="email" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-5 py-3.5 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Email address" id="email" required>
+                            <input type="text" class="w-full bg-phish-bg/50 border border-phish-border rounded-xl px-5 py-3.5 text-sm focus:border-phish-accent outline-none transition-all" placeholder="Position (optional)" id="position">
+                        </div>
+                        <button type="submit" class="w-full bg-phish-accent hover:bg-phish-accent/90 text-slate-900 font-black px-6 py-3.5 rounded-xl text-sm transition-all active:scale-95 shadow-lg shadow-phish-accent/20 uppercase tracking-widest">
+                            Add person
                         </button>
                     </form>
                 </div>
@@ -115,8 +117,8 @@
                 </div>
             </div>
             <div class="modal-footer p-8 border-t border-phish-border/30 flex items-center justify-between bg-phish-sidebar/30">
-                <button type="button" class="px-8 py-3 text-base font-black text-phish-text-dim hover:text-phish-text transition-all tracking-widest uppercase" data-dismiss="modal">Abort</button>
-                <button type="button" class="bg-phish-accent hover:bg-phish-accent/90 text-slate-900 font-black px-10 py-3.5 rounded-xl text-base transition-all active:scale-95 shadow-xl shadow-phish-accent/20 uppercase tracking-widest" id="modalSubmit">Authorize Unit</button>
+                <button type="button" class="px-8 py-3 text-base font-black text-phish-text-dim hover:text-phish-text transition-all tracking-widest uppercase" data-dismiss="modal">Cancel</button>
+                <button type="button" class="bg-phish-accent hover:bg-phish-accent/90 text-slate-900 font-black px-10 py-3.5 rounded-xl text-base transition-all active:scale-95 shadow-xl shadow-phish-accent/20 uppercase tracking-widest" id="modalSubmit">Save group</button>
             </div>
         </div>
     </div>
