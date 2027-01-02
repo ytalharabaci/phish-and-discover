@@ -1,11 +1,23 @@
 name: Build & Deploy to VPS
 
-# NOTE: The target VPS has been decommissioned, so this pipeline no longer
-# runs automatically. It is kept for reference and can still be triggered
-# manually (workflow_dispatch) if a deployment target is restored and the
-# VPS_HOST / VPS_USER / VPS_SSH_KEY secrets are configured again.
+# Builds the Docker image, pushes it to GHCR, then SSHes into the VPS and
+# restarts the stack from that prebuilt image. Runs when a GitHub Release is
+# created (alongside the binary-release workflow), and can also be triggered
+# manually (workflow_dispatch). It deliberately does NOT run on every push to
+# main, so routine merges (e.g. Dependabot) don't restart a live campaign.
+#
+# Requires three repository secrets (Settings > Secrets and variables > Actions):
+#   VPS_HOST    - VPS IP or hostname (e.g. 94.138.207.238)
+#   VPS_USER    - SSH login user (e.g. root)
+#   VPS_SSH_KEY - private SSH key whose public half is in the VPS's
+#                 ~/.ssh/authorized_keys
+#
+# The VPS must already have the repo cloned at /opt/phish-and-discover and a
+# .env file there; see the deployment runbook for first-time setup.
 on:
-  workflow_dispatch:   # Only manual, on-demand runs
+  release:
+    types: [created]
+  workflow_dispatch:   # Also allow manual, on-demand runs
 
 env:
   REGISTRY: ghcr.io
