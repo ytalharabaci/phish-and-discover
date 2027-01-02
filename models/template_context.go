@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"path"
 	"text/template"
+	"time"
 )
 
 // TemplateContext is an interface that allows both campaigns and email
@@ -24,6 +25,9 @@ type PhishingTemplateContext struct {
 	TrackingURL string
 	RId         string
 	BaseURL     string
+	// Date is the current date at render time (e.g. "January 2, 2006"),
+	// letting templates use {{.Date}} for realism.
+	Date string
 	BaseRecipient
 }
 
@@ -69,6 +73,7 @@ func NewPhishingTemplateContext(ctx TemplateContext, r BaseRecipient, rid string
 		Tracker:       "<img alt='' style='display: none' src='" + trackingURL.String() + "'/>",
 		From:          fn,
 		RId:           rid,
+		Date:          time.Now().Format("January 2, 2006"),
 	}, nil
 }
 
