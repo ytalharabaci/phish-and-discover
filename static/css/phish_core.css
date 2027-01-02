@@ -383,6 +383,10 @@ main h1, main h2 {
 .custom-scrollbar::-webkit-scrollbar { width: 6px; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--v-border-strong); border-radius: 8px; }
 
+/* Scrollable but with no visible scrollbar (used by the sidebar nav). */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
 /* ═══════════════════════════════════════════════════════════════
    FORMS & FOCUS
    ═══════════════════════════════════════════════════════════════ */

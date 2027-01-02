@@ -18,6 +18,12 @@ var indexJSON []byte
 //go:embed files/*.html
 var fileFS embed.FS
 
+//go:embed pages_index.json
+var pagesIndexJSON []byte
+
+//go:embed pages/*.html
+var pageFS embed.FS
+
 // Template is one bundled example template: its display Name, email Subject,
 // and the HTML body loaded from the embedded file.
 type Template struct {
@@ -43,4 +49,32 @@ func Load() ([]Template, error) {
 		ts[i].HTML = string(b)
 	}
 	return ts, nil
+}
+
+// Page is one bundled example landing page: its display Name, capture
+// settings, optional redirect, and the HTML loaded from the embedded file.
+type Page struct {
+	Name               string `json:"name"`
+	File               string `json:"file"`
+	CaptureCredentials bool   `json:"capture_credentials"`
+	CapturePasswords   bool   `json:"capture_passwords"`
+	RedirectURL        string `json:"redirect_url"`
+	Source             string `json:"source"`
+	HTML               string `json:"-"`
+}
+
+// LoadPages parses the bundled page index and reads each page's HTML body.
+func LoadPages() ([]Page, error) {
+	var ps []Page
+	if err := json.Unmarshal(pagesIndexJSON, &ps); err != nil {
+		return nil, err
+	}
+	for i := range ps {
+		b, err := pageFS.ReadFile("pages/" + ps[i].File)
+		if err != nil {
+			return nil, err
+		}
+		ps[i].HTML = string(b)
+	}
+	return ps, nil
 }
