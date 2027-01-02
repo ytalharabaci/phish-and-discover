@@ -387,6 +387,17 @@ main h1, main h2 {
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
+/* ── Modal sizing ──────────────────────────────────────────────────────────
+   Bootstrap 3 ships fixed modal widths (default 600px, lg 900px) and has no
+   modal-xl at all, so modals were either too narrow or — for an undefined
+   modal-xl — inconsistent. Override with responsive, viewport-capped widths so
+   every dialog is comfortable and never overflows the page. */
+.modal-dialog { width: auto !important; max-width: min(640px, 92vw) !important; margin: 1.75rem auto !important; }
+.modal-dialog.modal-lg { max-width: min(860px, 92vw) !important; }
+.modal-dialog.modal-xl { max-width: min(1080px, 94vw) !important; }
+.modal-dialog.modal-sm { max-width: min(420px, 92vw) !important; }
+.modal-content { width: 100% !important; }
+
 /* ═══════════════════════════════════════════════════════════════
    FORMS & FOCUS
    ═══════════════════════════════════════════════════════════════ */
