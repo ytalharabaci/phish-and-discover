@@ -376,6 +376,13 @@ func (s *DiscoverScanService) RunDiscovery(userID int64, scanID uint, target, if
 			_ = s.Executor.Execute(ctx, userID, "nuclei", vTarget, ifaceName, nucleiArgs)
 		}
 
+		// ── PHASE 6: Mail Security Posture ────────────────────────────────────
+		if ctx.Err() == nil {
+			_ = models.UpdateScanTaskProgress(scanID, "running", 99)
+			emitLog("[DISCOVER] Phase 6 — Mail Security Posture (SPF/DKIM/DMARC/MTA-STS)")
+			s.runMailSecInline(ctx, userID, target, ifaceName)
+		}
+
 		emitLog("[DISCOVER] ═══ DISCOVERY PIPELINE COMPLETE ════════════════")
 	}()
 	return nil

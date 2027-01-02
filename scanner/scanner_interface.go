@@ -95,6 +95,7 @@ type ScanService interface {
 	RunScannerTool(userID int64, scanID uint, toolName, target, ifaceName string, opts models.ScanOptions) error
 	RunDiscovery(userID int64, scanID uint, target, ifaceName string, opts models.ScanOptions) error
 	RunTask(userID int64, scanID uint, target, ifaceName string, tools []string, opts models.ScanOptions) error
+	RunMailSec(userID int64, scanID uint, target, ifaceName string, opts models.ScanOptions) error
 }
 
 // ── ToolExecutor Interface ────────────────────────────────────────────────────

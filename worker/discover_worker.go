@@ -64,6 +64,8 @@ func (vw *DiscoverWorker) processScheduledScans() {
 			switch task.Mode {
 			case "discovery":
 				scanErr = scanner.RunDiscovery(task.UserID, task.ID, task.Target, task.OutboundInterface, opts)
+			case "mailsec":
+				scanErr = scanner.RunMailSec(task.UserID, task.ID, task.Target, task.OutboundInterface, opts)
 			case "task":
 				scanErr = scanner.RunTask(task.UserID, task.ID, task.Target, task.OutboundInterface, tools, opts)
 			default:

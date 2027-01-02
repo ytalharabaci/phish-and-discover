@@ -32,6 +32,18 @@
             if(this.tools.includes(t)) this.tools = this.tools.filter(x => x !== t);
             else this.tools.push(t);
         },
+        applyPipeline(mode) {
+            // One-click automated pipelines. 'discovery' runs the full chained
+            // recon→ports→http→crawl→vuln→mail-security pipeline; 'mailsec' runs
+            // the native SPF/DKIM/DMARC/MTA-STS spoofability analysis only.
+            // These set `tools` to a single mode keyword and skip manual tool
+            // selection, jumping straight to the authorization review.
+            if(!this.validateStep1()) return;
+            this.tools = [mode];
+            this.step = 3;
+            const label = mode === 'discovery' ? 'FULL AUTO-DISCOVERY' : 'MAIL SECURITY POSTURE';
+            showToast(label + ' pipeline armed — review & launch', 'success');
+        },
         validateStep1() {
             if(!this.name.trim() || !this.target.trim()) {
                 showToast('Name and Target are required', 'error');
@@ -46,6 +58,13 @@
             }
             return true;
         },
+        normalizedTools() {
+            // A pipeline keyword must be sent alone; otherwise the backend treats
+            // it as a task with an unknown tool name. Collapse to the pipeline.
+            if(this.tools.includes('discovery')) return ['discovery'];
+            if(this.tools.includes('mailsec')) return ['mailsec'];
+            return this.tools;
+        },
         async submit() {
             const btn = document.getElementById('submit-task-btn');
             btn.disabled = true;
@@ -59,7 +78,7 @@
                         name: this.name,
                         target: this.target,
                         interface: this.interface,
-                        tools: this.tools,
+                        tools: this.normalizedTools(),
                         options: this.options
                     })
                 });
@@ -137,9 +156,30 @@
                         <label class="block text-[10px] font-black text-phish-text-dim uppercase tracking-[0.2em] italic">Target Scope (IP, CIDR, OR DOMAIN)</label>
                         <button onclick="loadDiscoveredAssets()" class="text-[10px] font-black text-phish-accent uppercase tracking-[0.2em] hover:brightness-125 transition-all">Import Discovered Surface</button>
                     </div>
-                    <textarea x-model="target" id="task-target" 
-                              class="w-full bg-black/40 border border-white/5 rounded-2xl px-6 py-6 text-lg focus:border-phish-accent outline-none transition-all font-mono resize-none h-72 placeholder:text-white/10 shadow-inner custom-scrollbar text-phish-accent" 
+                    <textarea x-model="target" id="task-target"
+                              class="w-full bg-black/40 border border-white/5 rounded-2xl px-6 py-6 text-lg focus:border-phish-accent outline-none transition-all font-mono resize-none h-56 placeholder:text-white/10 shadow-inner custom-scrollbar text-phish-accent"
                               placeholder="192.168.1.0/24&#10;target-domain.com"></textarea>
+                </div>
+
+                <!-- One-Click Automated Pipelines -->
+                <div class="space-y-4">
+                    <label class="block text-[10px] font-black text-phish-text-dim uppercase tracking-[0.2em] italic">One-Click Pipelines — no tool setup required</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <button @click="applyPipeline('discovery')" class="p-5 rounded-2xl border border-phish-accent/30 bg-phish-accent/5 hover:bg-phish-accent/10 transition-all text-left group flex items-start gap-4">
+                            <svg class="w-6 h-6 text-phish-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <div>
+                                <div class="text-[11px] font-black text-phish-accent uppercase tracking-widest mb-1">Full Auto-Discovery</div>
+                                <div class="text-xs text-white/50 group-hover:text-white/80 transition-colors leading-snug">Chained attack-surface scan: subdomains → DNS → ports → HTTP/TLS → crawl → vulns → mail security</div>
+                            </div>
+                        </button>
+                        <button @click="applyPipeline('mailsec')" class="p-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 transition-all text-left group flex items-start gap-4">
+                            <svg class="w-6 h-6 text-emerald-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <div>
+                                <div class="text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-1">Mail Security Posture</div>
+                                <div class="text-xs text-white/50 group-hover:text-white/80 transition-colors leading-snug">Spoofability analysis of a domain: SPF, DKIM, DMARC, MX, MTA-STS &amp; BIMI</div>
+                            </div>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -275,8 +315,8 @@
                             <span class="text-lg font-black text-white uppercase italic" x-text="interface"></span>
                         </div>
                         <div class="space-y-1">
-                            <span class="block text-[10px] font-black text-phish-text-dim uppercase tracking-widest">Instrumentation Count</span>
-                            <span class="text-lg font-black text-white uppercase italic" x-text="tools.length"></span>
+                            <span class="block text-[10px] font-black text-phish-text-dim uppercase tracking-widest">Instrumentation</span>
+                            <span class="text-lg font-black text-white uppercase italic" x-text="tools.includes('discovery') ? 'Full Auto-Discovery' : (tools.includes('mailsec') ? 'Mail Security' : tools.length + ' tools')"></span>
                         </div>
                     </div>
 
