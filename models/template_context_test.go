@@ -43,5 +43,8 @@ func (s *ModelsSuite) TestNewTemplateContext(c *check.C) {
 	expected.Tracker = "<img alt='' style='display: none' src='" + expected.TrackingURL + "'/>"
 	got, err := NewPhishingTemplateContext(ctx, r.BaseRecipient, r.RId)
 	c.Assert(err, check.Equals, nil)
+	// Date is populated with the current date at render time, so copy it
+	// across rather than pinning a value that would go stale.
+	expected.Date = got.Date
 	c.Assert(got, check.DeepEquals, expected)
 }

@@ -295,5 +295,13 @@ func Setup(c *config.Config) error {
 			return err
 		}
 	}
+	// Seed the bundled example email templates for the admin user. This is
+	// best-effort and idempotent (skips templates that already exist by name),
+	// so a failure here must not prevent startup.
+	if adminUser.Id != 0 {
+		if err := SeedDefaultTemplates(adminUser.Id); err != nil {
+			log.Errorf("error seeding default templates: %v", err)
+		}
+	}
 	return nil
 }

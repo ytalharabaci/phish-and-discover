@@ -1,0 +1,177 @@
+[
+  {
+    "name": "Microsoft Account Suspicious Sign-In",
+    "subject": "Microsoft account: Unusual sign-in activity",
+    "file": "microsoft__microsoft_security.html",
+    "category": "microsoft",
+    "source": "HailBytes/gophish-training-templates/microsoft/microsoft_security.html"
+  },
+  {
+    "name": "SharePoint – Document Shared",
+    "subject": "A document has been shared with you",
+    "file": "microsoft__sharepoint_document_share.html",
+    "category": "microsoft",
+    "source": "HailBytes/gophish-training-templates/microsoft/sharepoint_document_share.html"
+  },
+  {
+    "name": "Microsoft 365 – Password Expiration",
+    "subject": "Your Microsoft 365 password expires today",
+    "file": "microsoft__microsoft365_password_expiry.html",
+    "category": "microsoft",
+    "source": "HailBytes/gophish-training-templates/microsoft/microsoft365_password_expiry.html"
+  },
+  {
+    "name": "Microsoft Teams Direct Message Alert",
+    "subject": "Microsoft Teams: Missed chat or workspace invitation",
+    "file": "microsoft__microsoft_teams_invite.html",
+    "category": "microsoft",
+    "source": "HailBytes/gophish-training-templates/microsoft/microsoft_teams_invite.html"
+  },
+  {
+    "name": "Microsoft 365 MFA Re-enrollment Notification",
+    "subject": "Action Required: Set up Multi-Factor Authentication (MFA) for Microsoft 365",
+    "file": "microsoft__microsoft_mfa_update.html",
+    "category": "microsoft",
+    "source": "HailBytes/gophish-training-templates/microsoft/microsoft_mfa_update.html"
+  },
+  {
+    "name": "Mailbox Compromised Alert",
+    "subject": "Security Alert: Unusual activity detected on your email account",
+    "file": "it-security__mailbox_compromised.html",
+    "category": "it-security",
+    "source": "HailBytes/gophish-training-templates/it-security/mailbox_compromised.html"
+  },
+  {
+    "name": "Mandatory System Update",
+    "subject": "IT: Mandatory system update required by end of business",
+    "file": "it-security__system_update.html",
+    "category": "it-security",
+    "source": "HailBytes/gophish-training-templates/it-security/system_update.html"
+  },
+  {
+    "name": "Email Mailbox Size Limit",
+    "subject": "Your mailbox is almost full — action required",
+    "file": "it-security__email_size_limit.html",
+    "category": "it-security",
+    "source": "HailBytes/gophish-training-templates/it-security/email_size_limit.html"
+  },
+  {
+    "name": "Payroll Direct Deposit Update",
+    "subject": "HR: Update your direct deposit information before Thursday",
+    "file": "hr-payroll__payroll_direct_deposit.html",
+    "category": "hr-payroll",
+    "source": "HailBytes/gophish-training-templates/hr-payroll/payroll_direct_deposit.html"
+  },
+  {
+    "name": "Benefits Open Enrollment",
+    "subject": "Benefits Enrollment closes Friday — complete your selections",
+    "file": "hr-payroll__benefits_enrollment.html",
+    "category": "hr-payroll",
+    "source": "HailBytes/gophish-training-templates/hr-payroll/benefits_enrollment.html"
+  },
+  {
+    "name": "DHL Package Delivery",
+    "subject": "DHL: Your shipment is on its way",
+    "file": "delivery-shipping__dhl_package.html",
+    "category": "delivery-shipping",
+    "source": "HailBytes/gophish-training-templates/delivery-shipping/dhl_package.html"
+  },
+  {
+    "name": "Package Pickup Notice",
+    "subject": "Package ready for pickup — confirm your details",
+    "file": "delivery-shipping__package_pickup.html",
+    "category": "delivery-shipping",
+    "source": "HailBytes/gophish-training-templates/delivery-shipping/package_pickup.html"
+  },
+  {
+    "name": "Federal Reserve Wire Transfer Alert",
+    "subject": "URGENT: Wire transfer requires immediate authorization",
+    "file": "financial__wire_transfer.html",
+    "category": "financial",
+    "source": "HailBytes/gophish-training-templates/financial/wire_transfer.html"
+  },
+  {
+    "name": "Okta Suspicious Sign-In Alert",
+    "subject": "Okta: New sign-in from Kyiv, Ukraine",
+    "file": "identity__okta_verification.html",
+    "category": "identity",
+    "source": "HailBytes/gophish-training-templates/identity/okta_verification.html"
+  },
+  {
+    "name": "Duo Security – Device Re-enrollment",
+    "subject": "Action required: re-enroll your device in Duo",
+    "file": "identity__duo_reenroll.html",
+    "category": "identity",
+    "source": "HailBytes/gophish-training-templates/identity/duo_reenroll.html"
+  },
+  {
+    "name": "Slack Account Audit",
+    "subject": "Action Required: Slack Account Audit",
+    "file": "collaboration__slack_notification.html",
+    "category": "collaboration",
+    "source": "HailBytes/gophish-training-templates/collaboration/slack_notification.html"
+  },
+  {
+    "name": "Zoom Cloud Recording Ready",
+    "subject": "Your cloud recording is now available",
+    "file": "collaboration__zoom_meeting.html",
+    "category": "collaboration",
+    "source": "HailBytes/gophish-training-templates/collaboration/zoom_meeting.html"
+  },
+  {
+    "name": "Dropbox File Share",
+    "subject": "Someone shared a file with you on Dropbox",
+    "file": "cloud-services__dropbox_share.html",
+    "category": "cloud-services",
+    "source": "HailBytes/gophish-training-templates/cloud-services/dropbox_share.html"
+  },
+  {
+    "name": "Google Drive Document Share",
+    "subject": "A document has been shared with you on Google Drive",
+    "file": "cloud-services__google_drive.html",
+    "category": "cloud-services",
+    "source": "HailBytes/gophish-training-templates/cloud-services/google_drive.html"
+  },
+  {
+    "name": "DocuSign NDA Signature Request",
+    "subject": "Please DocuSign: Mutual_NDA_2024.pdf",
+    "file": "e-signature__docusign_signature.html",
+    "category": "e-signature",
+    "source": "HailBytes/gophish-training-templates/e-signature/docusign_signature.html"
+  },
+  {
+    "name": "GitHub – New Device Sign-In",
+    "subject": "[GitHub] A new device signed in to your account",
+    "file": "technology__github_new_device.html",
+    "category": "technology",
+    "source": "HailBytes/gophish-training-templates/technology/github_new_device.html"
+  },
+  {
+    "name": "AWS – Account Verification",
+    "subject": "Action required: verify your AWS account",
+    "file": "technology__aws_account_verification.html",
+    "category": "technology",
+    "source": "HailBytes/gophish-training-templates/technology/aws_account_verification.html"
+  },
+  {
+    "name": "ServiceNow Emergency Change Approval",
+    "subject": "ServiceNow: Change Request CHG0042891 requires your approval",
+    "file": "itsm__servicenow_ticket.html",
+    "category": "itsm",
+    "source": "HailBytes/gophish-training-templates/itsm/servicenow_ticket.html"
+  },
+  {
+    "name": "Amazon – Order Problem",
+    "subject": "There was a problem processing your order",
+    "file": "retail__amazon_order_problem.html",
+    "category": "retail",
+    "source": "HailBytes/gophish-training-templates/retail/amazon_order_problem.html"
+  },
+  {
+    "name": "LinkedIn Connection/Profile Alert",
+    "subject": "You have 3 new connection requests on LinkedIn",
+    "file": "social-media__linkedin_reminder.html",
+    "category": "social-media",
+    "source": "HailBytes/gophish-training-templates/social-media/linkedin_reminder.html"
+  }
+]
