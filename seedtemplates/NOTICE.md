@@ -1,6 +1,7 @@
 # Bundled example templates — attribution
 
-The example email templates under [`files/`](files/) are derived from the
+The example email templates under [`files/`](files/) and the example landing
+pages under [`pages/`](pages/) are derived from the
 **HailBytes / gophish-training-templates** project:
 
 - Source: https://github.com/HailBytes/gophish-training-templates

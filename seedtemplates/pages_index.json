@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Generic Login Portal",
+    "file": "credential-harvest.html",
+    "capture_credentials": true,
+    "capture_passwords": false,
+    "redirect_url": "",
+    "source": "HailBytes/gophish-training-templates/landing-pages/credential-harvest.html"
+  },
+  {
+    "name": "Microsoft 365 Login",
+    "file": "microsoft365-login.html",
+    "capture_credentials": true,
+    "capture_passwords": false,
+    "redirect_url": "",
+    "source": "HailBytes/gophish-training-templates/landing-pages/microsoft365-login.html"
+  },
+  {
+    "name": "Okta Login",
+    "file": "okta-login.html",
+    "capture_credentials": true,
+    "capture_passwords": false,
+    "redirect_url": "",
+    "source": "HailBytes/gophish-training-templates/landing-pages/okta-login.html"
+  }
+]

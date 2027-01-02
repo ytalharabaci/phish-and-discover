@@ -302,6 +302,9 @@ func Setup(c *config.Config) error {
 		if err := SeedDefaultTemplates(adminUser.Id); err != nil {
 			log.Errorf("error seeding default templates: %v", err)
 		}
+		if err := SeedDefaultPages(adminUser.Id); err != nil {
+			log.Errorf("error seeding default landing pages: %v", err)
+		}
 	}
 	return nil
 }
