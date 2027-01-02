@@ -17,7 +17,7 @@
     </div>
 
     <!-- Navigation Menu -->
-    <nav class="flex-1 overflow-y-auto py-4 space-y-0.5 custom-scrollbar">
+    <nav class="flex-1 overflow-y-auto py-4 space-y-0.5 no-scrollbar">
         
         <!-- ═══ Dashboard (Top-Level CTA) ═══ -->
         <a href="/" data-nav="dashboard" class="nav-dashboard">
@@ -47,13 +47,13 @@
             </button>
             <div x-show="expanded.recon" x-collapse>
                 <a href="/?tab=hosts" data-nav="hosts" class="nav-subitem">Target Catalog</a>
-                <a href="/?tab=osint" data-nav="osint" class="nav-subitem">Discovered Surface</a>
+                <a href="/?tab=osint" data-nav="osint" class="nav-subitem">Discovered Assets</a>
                 <a href="/?tab=interactsh" data-nav="interactsh" class="nav-subitem">Listeners & OOB</a>
             </div>
         </div>
 
         <!-- ═══ OFFENSIVE OPS ═══ -->
-        <div class="nav-section-label">Offensive Ops</div>
+        <div class="nav-section-label">Security Scanning</div>
         
         <div class="space-y-0.5">
             <button @click="expanded.offensive = !expanded.offensive" class="nav-group-toggle">
@@ -68,9 +68,9 @@
                 </svg>
             </button>
             <div x-show="expanded.offensive" x-collapse>
-                <a href="/?tab=tasks" data-nav="tasks" class="nav-subitem">Active Operations</a>
+                <a href="/?tab=tasks" data-nav="tasks" class="nav-subitem">Active Scans</a>
                 <a href="/?tab=results" data-nav="results" class="nav-subitem">Vulnerability Findings</a>
-                <a href="/?tab=stress-tests" data-nav="stress-tests" class="nav-subitem">Resilience Tests</a>
+                <a href="/?tab=stress-tests" data-nav="stress-tests" class="nav-subitem">Stress Tests</a>
             </div>
         </div>
 
@@ -83,16 +83,16 @@
                     <svg class="w-5 h-5 nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
-                    <span>Tactical Phishing</span>
+                    <span>Phishing</span>
                 </div>
                 <svg :class="expanded.phishing ? 'rotate-180' : ''" class="w-4 h-4 nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
             </button>
             <div x-show="expanded.phishing" x-collapse>
-                <a href="/campaigns" data-nav="campaigns" class="nav-subitem">Engagements</a>
-                <a href="/groups" data-nav="groups" class="nav-subitem">Victim Groups</a>
-                <a href="/templates" data-nav="templates" class="nav-subitem">Email Payloads</a>
+                <a href="/campaigns" data-nav="campaigns" class="nav-subitem">Campaigns</a>
+                <a href="/groups" data-nav="groups" class="nav-subitem">Groups</a>
+                <a href="/templates" data-nav="templates" class="nav-subitem">Email Templates</a>
                 <a href="/landing_pages" data-nav="landing_pages" class="nav-subitem">Landing Pages</a>
                 <a href="/sending_profiles" data-nav="sending_profiles" class="nav-subitem">Sending Profiles</a>
             </div>
@@ -114,7 +114,7 @@
                 </svg>
             </button>
             <div x-show="expanded.admin" x-collapse>
-                <a href="/?tab=resilience-admin" data-nav="resilience-admin" class="nav-subitem flex items-center justify-between">
+                <a href="/?tab=resilience-admin" data-nav="resilience-admin" class="nav-subitem" style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
                     <span>Phish & Discover Agent</span>
                     <div class="flex items-center relative">
                         <span id="sidebar-agent-ping" class="absolute inline-flex h-3 w-3 rounded-full bg-emerald-500 opacity-0 animate-ping"></span>
