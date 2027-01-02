@@ -96,6 +96,8 @@ func (as *Server) StartScan(w http.ResponseWriter, r *http.Request) {
 	var scanErr error
 	if mode == "discovery" {
 		scanErr = scanner.RunDiscovery(uid, scanRecord.ID, req.Target, req.Interface, req.Options)
+	} else if mode == "mailsec" {
+		scanErr = scanner.RunMailSec(uid, scanRecord.ID, req.Target, req.Interface, req.Options)
 	} else if len(req.Tools) > 1 || (len(req.Tools) == 1 && req.Tools[0] == "task") {
 		scanErr = scanner.RunTask(uid, scanRecord.ID, req.Target, req.Interface, req.Tools, req.Options)
 	} else {
