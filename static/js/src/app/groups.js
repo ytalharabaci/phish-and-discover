@@ -278,7 +278,7 @@ $(document).ready(function () {
         targets.DataTable().draw();
 
         // Reset user input.
-        $("#targetForm>div>input").val('');
+        $("#targetForm input").val('');
         $("#firstName").focus();
         return false;
     });
